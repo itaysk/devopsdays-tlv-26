@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Registries of the Agentic Stack</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#09183b;--blue:#1347ed;--paper:#faf9f4;--orange:#ff671a;--line:#bbc2cf}
+body{margin:0;background:#070e20;color:var(--ink);font:30px "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{position:absolute;top:50%;left:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale))}
+section{display:none;height:100%;background:var(--paper);padding:78px 86px;flex-direction:column;justify-content:center;gap:90px}
+section{position:relative}
+section::before{content:"@itaysk";position:absolute;left:32px;bottom:22px;font-size:30px;font-weight:600;color:#485e84;pointer-events:none}
+section.dark::before{color:#b5ccff}
+section::after{content:attr(data-slide);position:absolute;right:24px;bottom:18px;font-size:18px;opacity:.23;pointer-events:none}
+section.active{display:flex}
+h1,h2,p,figure,pre{margin:0}
+h1{font-size:72px;letter-spacing:-.045em;line-height:1.07}
+h2{font-size:44px;letter-spacing:-.03em}
+b{color:var(--blue)}
+code,pre{font-family:Menlo,Consolas,monospace;letter-spacing:-.045em}
+.dark{background:var(--ink);color:white}
+.dark b{color:var(--orange)}
+.cover{padding-left:140px;gap:76px}
+.cover h1{font-size:136px;line-height:1}
+.cover p{font-size:44px;letter-spacing:-.025em}
+.closing{padding-left:140px;gap:36px}
+.closing h1{font-size:120px}
+.social{display:flex;align-items:center;gap:22px;font-size:56px;letter-spacing:-.03em}
+.social img{width:44px;height:44px;filter:invert(1)}
+.social span{margin-left:10px}
+.closing a{align-self:flex-start;margin-top:55px;color:var(--orange);text-decoration:none;font-size:68px;font-weight:600;letter-spacing:-.04em}
+.closing a:hover,.closing a:focus-visible{text-decoration:underline}
+.center{justify-content:center;align-items:center;gap:90px}
+.command{font-size:108px}
+.command span{color:#99b8ff}
+.history{width:1250px}
+.flow{display:flex;align-items:center;justify-content:center;gap:38px;font-size:54px;font-weight:600;letter-spacing:-.035em}
+.flow span{font-size:38px;font-weight:400;color:#4c5872}
+table{border-collapse:collapse;text-align:center;align-self:center;width:100%;font-size:30px;letter-spacing:-.025em}
+th,td{height:95px;padding:0 12px;white-space:nowrap;border-bottom:2px solid var(--line)}
+thead th{border-color:var(--ink);border-width:3px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.focus{background:#e0e8ff;color:#103dc5;font-weight:600}
+thead .focus,.run{background:var(--blue);color:white}
+.annotated table{width:95%}
+.annotated aside{position:absolute;right:16px;top:156px;transform:rotate(32deg);color:#5069aa;font:bold 32px/1.1 "Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+.gap{background:#ffe1cf;color:#a53300;font-weight:600}
+.stack{width:92%;font-size:40px;text-align:left}
+.stack th,.stack td{height:106px}
+.stack tr:last-child td{font-weight:bold}
+.stack .unrevealed td{visibility:hidden;border-bottom-color:transparent}
+.stack th:last-child,.stack td:last-child{padding-left:48px}
+.catalog{align-self:center}
+.catalog img,.skill-shot img{display:block;align-self:center;width:1320px;max-height:728px;object-fit:contain}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+figure{min-width:0}
+figure p{margin:10px 0 35px;font-size:32px;color:#b5ccff}
+.sample{overflow:hidden;aspect-ratio:2;background:#2d2d38}
+.sample img{display:block;width:156%}
+.remote img{clip-path:inset(0 0 10.3% 0)}
+.remote img{transform:translate(-29.45%,-51.3%)}
+.local img{transform:translate(-29.45%,-28.4%)}
+.pair code{display:block;margin-top:35px;font-size:36px;color:#ff904e}
+.split{padding:0;flex-direction:row;align-items:center;justify-content:space-between;gap:0}
+.split img{height:100%}
+.split h1{margin-left:85px;font-size:90px}
+.package-slide{align-items:center;padding:32px 0 76px;gap:4px}
+.package-slide>img{height:716px;flex:none}
+.open-source{position:absolute;right:62px;top:98px;width:170px;transform:rotate(20deg) scale(.95)}
+.open-source img{display:block;width:100%}
+.launch{font-size:62px;text-align:center}
+@page{size:16in 9in;margin:0}
+@media print{
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{position:static;transform:none;zoom:.96;height:auto}
+ section:not([hidden]){display:flex;height:900px;break-after:page}
+ section:last-child{break-after:auto}
+}
+</style>
+<main>
+<section class="dark cover">
+ <h1>The Registries of<br>the <b>Agentic Stack</b></h1>
+ <p>Itay Shakury</p>
+</section>
+<section>
+ <table class="stack">
+  <thead><tr><th>Application</th><th class="focus">Agent</th></tr></thead>
+  <tbody>
+   <tr><td>Runtime</td><td class="focus">LLM</td></tr>
+   <tr><td>Source code</td><td class="focus">Instructions</td></tr>
+   <tr><td>Libraries</td><td class="focus">Skills</td></tr>
+   <tr><td>APIs and SDKs</td><td class="focus">MCP servers</td></tr>
+   <tr><td>Container image</td><td class="gap">?</td></tr>
+  </tbody>
+ </table>
+</section>
+<section class="dark center">
+ <code class="command"><b>$</b> docker run <span>nginx</span></code>
+</section>
+<section class="center">
+ <img class="history" src="./docker-systemd.png" alt="In 2013, a Hacker News commenter asked why anyone would use Docker when systemd offered similar features.">
+</section>
+<section data-columns="1"></section>
+<section>
+ <div class="catalog">
+  <img src="./bedrock.png" alt="Amazon Bedrock dashboard listing model IDs and usage.">
+ </div>
+</section>
+<section data-columns="2"></section>
+<section class="skill-shot">
+ <img src="./skill-gh.png" alt="The frontend-design SKILL.md file on GitHub">
+</section>
+<section class="skill-shot">
+ <img src="./skill-skills.png" alt="The frontend-design skill and install command on skills.sh">
+</section>
+<section data-columns="3"></section>
+<section class="dark">
+ <div class="pair">
+  <figure><h2>Remote</h2><p>Grafana hosts the endpoint.</p>
+   <div class="sample remote"><img src="./grafana-remote.png" alt="Grafana Cloud MCP configuration with a URL and stack header"></div>
+   <code>https://mcp.grafana.com/mcp</code>
+  </figure>
+  <figure><h2>Local</h2><p>Your client starts the server.</p>
+   <div class="sample local"><img src="./grafana-local.png" alt="Local Grafana MCP configuration with the uvx command and environment variables"></div>
+   <code>uvx mcp-grafana</code>
+  </figure>
+ </div>
+</section>
+<section class="skill-shot">
+ <img src="./mcp-registry.png" alt="MCP Registry">
+</section>
+<section data-columns="5"></section>
+<section class="annotated" data-columns="5" data-pandra>
+ <aside>+ Instructions<br>+ Hooks</aside>
+</section>
+<section class="split dark" hidden>
+ <h1>How do<br>we ship<br>the whole<br><b>agent?</b></h1>
+ <img src="./agent-container.png" alt="A crane lifts a blue shipping container with a robot inside.">
+</section>
+<section data-columns="6" data-pandra></section>
+<section class="dark package-slide">
+ <aside class="open-source"><img src="./open-source-round-bold.svg" alt="Open Source"></aside>
+ <img src="./pandra-toml.png" alt="pandra.toml configuration for a code review agent">
+ <code class="launch"><b>$</b> pandra run code-reviewer</code>
+</section>
+<section class="dark closing">
+ <h1>Itay Shakury</h1>
+ <p class="social">
+  <img src="./twitter-x.svg" alt="X">
+  <img src="./linkedin.svg" alt="LinkedIn">
+  <img src="./github.svg" alt="GitHub">
+  <span>itaysk</span>
+ </p>
+ <a href="https://pandra.io" target="_blank" rel="noopener">https://pandra.io</a>
+</section>
+</main>
+<script>
+// Each column lists storage, versioning, catalog, API and use in that order.
+const columns = [
+ ['Feature','Storage','Version','Catalog','API','Use'],
+ ['Docker','Docker Hub','Docker Hub','Docker Hub','Docker Hub','Docker'],
+ ['Models','N/A','Provider','Provider','Provider','Provider'],
+ ['Skills','GitHub','GitHub','Vercel','Vercel','Vercel'],
+ ['Remote MCP','N/A','Vendor','MCP Registry','MCP Registry','?'],
+ ['Local MCP','npm / PyPI','npm / PyPI','MCP Registry','MCP Registry','?'],
+ ['Agents','GitHub / OCI','GitHub / OCI','Pandra','Pandra','Pandra']
+];
+for(const slide of document.querySelectorAll('[data-columns]')){
+ const count = Number(slide.dataset.columns);
+ const pandra = slide.hasAttribute('data-pandra');
+ const visibleColumns = columns.slice(0,count+1);
+ const table = document.createElement('table');
+ table.style.maxWidth = [0,850,1040,1210,0,1428,1428][count]+'px';
+ const head = table.createTHead(), body = table.createTBody();
+ columns[0].forEach((_,r)=>{
+   const row = (r ? body : head).insertRow();
+   visibleColumns.forEach((col,c)=>{
+     const cell = document.createElement(r && c ? 'td':'th');
+     const run = pandra && r===5 && c>=2;
+     cell.textContent = run ? 'Pandra' : col[r] ?? '';
+     if(run) cell.className='run';
+     else if(count===5 && c>=4 && r===5) cell.className='gap';
+     else if(pandra ? col[0]==='Agents' : c===count || (count===5 && c===4)) cell.className='focus';
+     row.append(cell);
+   });
+ });
+ slide.append(table);
+}
+const stackSlide = document.querySelector('.stack').closest('section');
+stackSlide.after(stackSlide.cloneNode(true));
+stackSlide.querySelector('tbody tr:last-child').classList.add('unrevealed');
+const slides = [...document.querySelectorAll('main > section:not([hidden])')];
+slides.forEach((slide,i)=>slide.dataset.slide=i+1);
+let current;
+function show(index){
+ current=Math.max(0,Math.min(slides.length-1,index));
+ slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+}
+function fit(){
+ document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1600,innerHeight/900));
+}
+function go(index){
+ show(index);
+ history.replaceState(null,'','#'+(current+1));
+}
+function readHash(){show((parseInt(location.hash.slice(1),10)||1)-1)}
+addEventListener('resize',fit);
+addEventListener('hashchange',readHash);
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ switch(e.key){
+  case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':go(current+1);break;
+  case 'ArrowLeft':case 'ArrowUp':case 'PageUp':case 'Backspace':go(current-1);break;
+  case 'Home':go(0);break;
+  case 'End':go(slides.length-1);break;
+  case 'f':case 'F':document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();break;
+  default:return;
+ }
+ e.preventDefault();
+});
+addEventListener('click',e=>{if(!e.target.closest('a')&&!getSelection().toString())go(current+(e.clientX<innerWidth*.25?-1:1))});
+fit();
+readHash();
+</script>
+</html>
